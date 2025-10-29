@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Справочник организаций</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Справочник организаций</h1>
+
+    <div class="controls">
+      <input type="text" id="search" placeholder="Найти по ФИО..." />
+      <button id="addBtn">Добавить</button>
+    </div>
+
+    <table id="orgTable">
+      <thead>
+        <tr>
+          <th data-sort="name">Название</th>
+          <th data-sort="director">ФИО директора</th>
+          <th>Телефон</th>
+          <th>Адрес</th>
+          <th>Удалить</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div id="pagination" style="margin-top:12px; display:flex; gap:6px; flex-wrap:wrap;"></div>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="modalTitle"></h2>
+      <form id="orgForm">
+        <input type="text" id="name" placeholder="Название" required />
+        <input type="text" id="director" placeholder="ФИО директора" required />
+        <input type="text" id="phone" placeholder="Телефон" required />
+        <input type="text" id="city" placeholder="Город" required />
+        <input type="text" id="street" placeholder="Улица" required />
+        <input type="text" id="house" placeholder="Дом" required />
+        <div class="modal-buttons">
+          <button type="button" id="cancelBtn">Отмена</button>
+          <button type="submit" id="saveBtn">OK</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./dist/app.js"></script>
+</body>
+</html>
